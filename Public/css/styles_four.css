@@ -1,0 +1,640 @@
+:root {
+    --orange: #ff8000;
+    --muted: #8291a4;
+    --ink: #171717
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", "Century Gothic", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: #f5f5f5
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+button {
+    font: inherit;
+    cursor: pointer
+}
+
+i {
+    font-style: normal;
+    color: var(--orange)
+}
+
+.wrap {
+    width: calc(100% - 80px);
+    max-width: 1240px;
+    margin: auto
+}
+
+.offer {
+    height: 36px;
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 14px
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #000;
+    color: white
+}
+
+.nav {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px
+}
+
+.logo {
+    width: 50px;
+    height: 42px;
+    object-fit: contain
+}
+
+.nav nav {
+    display: flex;
+    gap: 32px;
+    margin-left: 110px;
+    font-weight: 600
+}
+
+.active {
+    color: var(--orange)
+}
+
+.accounts {
+    display: flex;
+    gap: 12px
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    background: var(--orange);
+    border: 1px solid var(--orange);
+    border-radius: 9px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center
+}
+
+.outline {
+    border-color: #4b5867;
+    background: none
+}
+
+.hero {
+    background: #000;
+    color: white;
+    padding: 42px 0 48px
+}
+
+.hero-copy {
+    max-width: 810px
+}
+
+.breadcrumb {
+    color: #94bfd7;
+    margin-bottom: 18px
+}
+
+.badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800
+}
+
+h1 {
+    font-size: 38px;
+    line-height: 1.25;
+    margin: 10px 0 10px;
+    letter-spacing: -.8px
+}
+
+.hero p {
+    max-width: 670px;
+    color: #bed4e3;
+    line-height: 1.6;
+    font-size: 17px;
+    margin: 0 0 20px
+}
+
+.facts {
+    display: flex;
+    gap: 22px;
+    color: #bed4e3
+}
+
+.facts i {
+    font-size: 20px
+}
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 2.08fr) minmax(300px, 1fr);
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    align-items: start
+}
+
+.course-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 17px;
+    object-fit: cover
+}
+
+.panel {
+    background: #fff;
+    border-radius: 17px;
+    margin-top: 24px;
+    padding: 24px
+}
+
+.panel h2 {
+    font-size: 21px;
+    margin: 0 0 18px;
+    color: #000;
+    letter-spacing: -.3px
+}
+
+.panel p {
+    margin: 0;
+    color: #53687d;
+    line-height: 1.6
+}
+
+.learning {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    padding: 0;
+    margin: 0;
+    color: #40556a;
+    font-size: 14px
+}
+
+.learning li:before {
+    content: '✓';
+    color: var(--orange);
+    margin-right: 9px
+}
+
+.modules {
+    border: 1px solid #dce0e6;
+    border-radius: 12px;
+    overflow: hidden
+}
+
+.modules>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 16px;
+    border-bottom: 1px solid #dce0e6;
+    color: #40556a;
+    font-size: 14px
+}
+
+.modules>div:last-child {
+    border: 0
+}
+
+.modules>div span:last-child {
+    color: #98a3b4;
+    white-space: nowrap
+}
+
+.instructor {
+    display: flex;
+    align-items: center;
+    gap: 16px
+}
+
+.instructor img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover
+}
+
+.instructor h3 {
+    font-size: 16px;
+    margin: 0 0 4px
+}
+
+.instructor small {
+    color: #98a3b4;
+    font-weight: 400;
+    font-size: 12px
+}
+
+.purchase {
+    position: sticky;
+    top: 98px;
+    margin-top: -256px;
+    background: white;
+    border-radius: 17px;
+    padding: 24px;
+    box-shadow: 0 12px 18px #0002
+}
+
+.price {
+    margin-top: 14px;
+    white-space: nowrap
+}
+
+.price strong {
+    font-size: 32px;
+    color: #000;
+    font-weight: 800
+}
+
+.price del {
+    color: #9aa3b4;
+    font-size: 16px
+}
+
+.purchase>small {
+    color: #7b8496;
+    font-size: 12px;
+    display: block;
+    margin-top: 2px
+}
+
+.purchase .button {
+    width: 100%;
+    height: 48px;
+    font-size: 16px
+}
+
+.enroll {
+    margin: 22px 0 12px
+}
+
+.whatsapp {
+    border-color: #d0d5dd;
+    background: #fff;
+    color: #555;
+    gap: 8px
+}
+
+.purchase ul {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    color: #555
+}
+
+.purchase li {
+    margin-top: 10px;
+    font-size: 14px
+}
+
+.purchase li i {
+    font-size: 19px
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding: 48px 0
+}
+
+footer {
+    background: #000;
+    color: #92b5ce
+}
+
+footer h3 {
+    font-size: 15px;
+    color: white;
+    margin: 0 0 14px
+}
+
+footer p {
+    margin: 12px 0;
+    font-size: 14px
+}
+
+footer a:not(.button) {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px
+}
+
+.footer-link {
+    background: none;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: 14px
+}
+
+.copyright {
+    border-top: 1px solid #18222a;
+    text-align: center;
+    padding: 24px;
+    font-size: 12px
+}
+
+.floating {
+    position: fixed;
+    bottom: 24px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+    z-index: 25;
+    box-shadow: 0 4px 9px #0002
+}
+
+.floating svg {
+    width: 29px;
+    height: 29px
+}
+
+.menu {
+    display: none
+}
+
+dialog {
+    max-width: 420px;
+    width: calc(100% - 32px);
+    border: 0;
+    border-radius: 16px;
+    padding: 32px;
+    color: #333
+}
+
+dialog::backdrop {
+    background: #0009
+}
+
+dialog h2 {
+    margin-top: 0
+}
+
+dialog p {
+    line-height: 1.6
+}
+
+dialog .button {
+    width: 100%
+}
+
+.close {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    background: none;
+    border: 0;
+    font-size: 27px;
+    color: #555
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #3798ed;
+    outline-offset: 4px
+}
+
+@media(max-width:1000px) {
+    .wrap {
+        width: calc(100% - 40px)
+    }
+    .nav nav {
+        margin-left: 0;
+        gap: 18px
+    }
+    .content {
+        gap: 20px;
+        grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr)
+    }
+    h1 {
+        font-size: 32px
+    }
+    .hero-copy {
+        max-width: 62%
+    }
+    .learning {
+        grid-template-columns: 1fr
+    }
+    .price strong {
+        font-size: 29px
+    }
+}
+
+@media(max-width:720px) {
+    .offer {
+        height: auto;
+        min-height: 36px;
+        display: block;
+        padding: 9px 12px;
+        font-size: 11px
+    }
+    .nav {
+        height: 68px;
+        gap: 10px
+    }
+    .menu {
+        display: block;
+        margin-left: auto;
+        background: none;
+        border: 0;
+        color: white;
+        font-size: 24px
+    }
+    .nav nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #000;
+        padding: 20px;
+        flex-direction: column
+    }
+    .nav nav.open {
+        display: flex
+    }
+    .accounts {
+        gap: 6px
+    }
+    .accounts .button {
+        font-size: 11px;
+        padding: 10px
+    }
+    .logo {
+        width: 42px
+    }
+    .hero {
+        padding: 32px 0
+    }
+    .hero-copy {
+        max-width: none
+    }
+    h1 {
+        font-size: 32px
+    }
+    .hero p {
+        font-size: 15px
+    }
+    .facts {
+        gap: 14px;
+        font-size: 12px
+    }
+    .content {
+        display: flex;
+        flex-direction: column;
+        padding-top: 24px
+    }
+    .details {
+        width: 100%
+    }
+    .purchase {
+        position: static;
+        margin: 0;
+        width: 100%;
+        order: -1
+    }
+    .learning {
+        grid-template-columns: 1fr
+    }
+    .panel {
+        padding: 22px
+    }
+    .instructor small {
+        display: block
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        padding: 35px 0
+    }
+    .footer-grid .button {
+        padding: 12px;
+        font-size: 12px
+    }
+    .floating {
+        right: 18px;
+        bottom: 18px;
+        width: 50px;
+        height: 50px
+    }
+    .copyright {
+        padding-bottom: 75px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
+
+.course-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    /* make this bigger or smaller to taste */
+    margin: 0 auto;
+    line-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.course-photo {
+    display: block;
+    width: 100%;
+    /* fills the wrapper */
+    height: auto;
+}
+
+.course-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.course-video.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.video-controls {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+    display: none;
+    /* shown once the video starts */
+    gap: 10px;
+}
+
+.video-controls.is-visible {
+    display: flex;
+}
+
+.video-controls button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.video-controls button:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
