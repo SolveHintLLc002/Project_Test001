@@ -347,6 +347,23 @@
             transform: translateY(-3px);
             box-shadow: 0 12px 25px #11111113
         }
+        /* Cards are real links now */
+        
+        a.course-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer
+        }
+        
+        a.course-card:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 3px
+        }
+        
+        a.course-card:hover h3 {
+            color: var(--orange)
+        }
         
         .photo-wrap {
             height: 188px;
@@ -393,7 +410,8 @@
             font-size: 16px;
             line-height: 1.45;
             font-weight: 700;
-            color: #20242a
+            color: #20242a;
+            transition: color .2s
         }
         
         .instructor {
@@ -706,8 +724,8 @@
 <body>
     <div class="promo"><span class="gift" aria-hidden="true">🎁</span>Happy New Year! 10% off any course · Ends in <span id="countdown" style="margin-left:4px">--d --h</span> (WAT)</div>
     <header class="nav">
-        <a class="brand" href="../templates/home.html" aria-label="SHint home"><img class="logo" src="../Reps/WhatsApp_Image_2026-10-16_at_11.2sss4.16-remeeee333ovebg-preview.png" style="zoom:15%;" alt="SHint"></a>
-        <nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="../templates/home.html">Home</a><a class="active" href="#courses">Courses</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
+        <a class="brand" href="../templates/dashboard.html" aria-label="SHint home"><img class="logo" src="../Reps/WhatsApp_Image_2026-10-16_at_11.2sss4.16-remeeee333ovebg-preview.png" style="zoom:15%;" alt="SHint"></a>
+        <nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="../templates/dashboard.html">Home</a><a class="active" href="#courses">Courses</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
         <div class="nav-actions"><button class="btn" type="button">Log in</button><button class="btn primary" type="button">Create account</button></div>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
     </header>
@@ -726,6 +744,10 @@
                     <label class="check-row"><input type="checkbox" value="Design">Design</label>
                     <label class="check-row"><input type="checkbox" value="Cybersecurity">Cybersecurity</label>
                     <label class="check-row"><input type="checkbox" value="Computer Basics">Computer Basics</label>
+                    <label class="check-row"><input type="checkbox" value="Python Programming">Python Programming</label>
+                    <label class="check-row"><input type="checkbox" value="Mobile Development">Mobile Development</label>
+                    <label class="check-row"><input type="checkbox" value="Machine Learning">Machine Learning</label>
+                    <label class="check-row"><input type="checkbox" value="Digital Marketing">Digital Marketing</label>
                 </div>
                 <div class="filter-group">
                     <h2>Mode</h2>
@@ -740,16 +762,16 @@
                 <button class="apply" id="applyFilters" type="button">Apply filters</button>
             </aside>
             <div class="results">
-                <div class="results-top"><span id="resultCount">Showing 6 of 6 courses</span><select id="sort" aria-label="Sort courses"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+                <div class="results-top"><span id="resultCount">Showing 6 of 9 courses</span><select id="sort" aria-label="Sort courses"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
                 <div class="course-grid" id="courseGrid"></div>
-                <div class="pagination" aria-label="Course pages"><button id="prevPage" aria-label="Previous page">‹</button><button class="active page" data-page="1">1</button><button class="page" data-page="2">2</button><button class="page" data-page="3">3</button><button id="nextPage" aria-label="Next page">›</button></div>
+                <div class="pagination" id="pagination" aria-label="Course pages"></div>
             </div>
         </section>
     </main>
     <footer id="contact">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="brand" href="../templates/home.html"><img class="logo" src="../Reps/WhatsApp_Image_2026-10-16_at_11.2sss4.16-remeeee333ovebg-preview.png" style="zoom:15%;" alt="SHint"></a>
+                <a class="brand" href="../templates/dashboard.html"><img class="logo" src="../Reps/WhatsApp_Image_2026-10-16_at_11.2sss4.16-remeeee333ovebg-preview.png" style="zoom:15%;" alt="SHint"></a>
                 <p>SHint ICT Training Institute</p>
             </div>
             <div class="footer-col">
@@ -775,7 +797,8 @@
             price: 90000,
             old: 100000,
             image: 'web-development.jpg',
-            popular: 1
+            popular: 1,
+            src: '../templates/web_dev.html'
         }, {
             category: 'Data & Analytics',
             mode: 'Online',
@@ -785,7 +808,8 @@
             price: 63000,
             old: 70000,
             image: 'data-analysis.jpg',
-            popular: 2
+            popular: 2,
+            src: '../templates/data_analysis.html'
         }, {
             category: 'Design',
             mode: 'Onsite',
@@ -795,7 +819,8 @@
             price: 45000,
             old: 50000,
             image: 'graphic-design.jpg',
-            popular: 3
+            popular: 3,
+            src: '../templates/graphic_design.html'
         }, {
             category: 'Computer Basics',
             mode: 'Onsite',
@@ -805,7 +830,8 @@
             price: 27000,
             old: 30000,
             image: 'computer-basics.jpg',
-            popular: 4
+            popular: 4,
+            src: '../templates/computer_basics.html'
         }, {
             category: 'Cybersecurity',
             mode: 'Online',
@@ -815,9 +841,10 @@
             price: 72000,
             old: 80000,
             image: 'cybersecurity.jpg',
-            popular: 5
+            popular: 5,
+            src: '../templates/cybersecurity.html'
         }, {
-            category: 'Web Development',
+            category: 'Python Programming',
             mode: 'Online',
             weeks: 8,
             title: 'Python Programming',
@@ -825,63 +852,160 @@
             price: 58500,
             old: 65000,
             image: 'python-programming.jpg',
-            popular: 6
+            popular: 6,
+            src: '../templates/python.html'
+        }, {
+            category: 'Mobile Development',
+            mode: 'Online',
+            weeks: 8,
+            title: 'Mobile Development',
+            instructor: 'Chidi Okafor',
+            price: 58500,
+            old: 65000,
+            image: 'python-programming.jpg',
+            popular: 7,
+            src: '../templates/mobile_development.html'
+        }, {
+            category: 'Machine Learning',
+            mode: 'Online',
+            weeks: 8,
+            title: 'Machine Learning',
+            instructor: 'Chidi Okafor',
+            price: 58500,
+            old: 65000,
+            image: 'python-programming.jpg',
+            popular: 8,
+            src: '../templates/machine_learning.html'
+        }, {
+            category: 'Digital Marketing',
+            mode: 'Online',
+            weeks: 8,
+            title: 'Digital Marketing',
+            instructor: 'Chidi Okafor',
+            price: 58500,
+            old: 65000,
+            image: 'python-programming.jpg',
+            popular: 9,
+            src: '../templates/digital_marketing.html'
         }];
+
         const grid = document.getElementById('courseGrid'),
             search = document.getElementById('search'),
             instructor = document.getElementById('instructor'),
             price = document.getElementById('price'),
-            sort = document.getElementById('sort');
+            sort = document.getElementById('sort'),
+            pagination = document.getElementById('pagination');
+
+        const PER_PAGE = 6; // courses shown per page (change to 3, 9, etc.)
         let selectedMode = '',
             page = 1;
         const naira = n => '₦' + n.toLocaleString('en-NG');
 
-        function render() {
-            let list = courses.filter(c => {
-                const cats = [...document.querySelectorAll('.filter-group input[type=checkbox]:checked')].map(e => e.value);
-                return (!cats.length || cats.includes(c.category)) && (!selectedMode || c.mode === selectedMode) && (!instructor.value || c.instructor === instructor.value) && c.price <= Number(price.value) && (!search.value || `${c.title} ${c.category} ${c.instructor}`.toLowerCase().includes(search.value.toLowerCase()))
-            });
+        function getFiltered() {
+            const cats = [...document.querySelectorAll('.filter-group input[type=checkbox]:checked')].map(e => e.value);
+            const q = search.value.toLowerCase();
+
+            const list = courses.filter(c =>
+                (!cats.length || cats.includes(c.category)) &&
+                (!selectedMode || c.mode === selectedMode) &&
+                (!instructor.value || c.instructor === instructor.value) &&
+                c.price <= Number(price.value) &&
+                (!q || `${c.title} ${c.category} ${c.instructor}`.toLowerCase().includes(q))
+            );
+
             if (sort.value === 'low') list.sort((a, b) => a.price - b.price);
-            if (sort.value === 'high') list.sort((a, b) => b.price - a.price);
-            else if (sort.value === 'popular') list.sort((a, b) => a.popular - b.popular);
-            document.getElementById('resultCount').textContent = `Showing ${list.length} of ${courses.length} courses`;
-            grid.innerHTML = list.length ? list.map(c => `<article class="course-card"><div class="photo-wrap"><img src="../Media/${c.image}" alt="${c.category} course at SHint" loading="lazy"><span class="discount">10% OFF</span></div><div class="course-info"><div class="eyebrow">${c.weeks} weeks · ${c.mode}</div><h3>${c.title}</h3><p class="instructor">${c.instructor} · Demo content</p><div class="price">${naira(c.price)}<span class="old-price">${naira(c.old)}</span></div></div></article>`).join('') : '<div class="empty">No courses match those filters. Try changing your search or filters.</div>';
+            else if (sort.value === 'high') list.sort((a, b) => b.price - a.price);
+            else list.sort((a, b) => a.popular - b.popular);
+
+            return list;
         }
-        document.getElementById('applyFilters').addEventListener('click', () => {
+
+        function renderPagination(totalPages) {
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            let html = `<button type="button" data-go="${page - 1}" aria-label="Previous page" ${page === 1 ? 'disabled' : ''}>‹</button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button type="button" class="${i === page ? 'active' : ''}" data-go="${i}" aria-label="Page ${i}">${i}</button>`;
+            }
+            html += `<button type="button" data-go="${page + 1}" aria-label="Next page" ${page === totalPages ? 'disabled' : ''}>›</button>`;
+            pagination.innerHTML = html;
+        }
+
+        function render() {
+            const list = getFiltered();
+            const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+            if (page > totalPages) page = totalPages;
+
+            const start = (page - 1) * PER_PAGE;
+            const items = list.slice(start, start + PER_PAGE);
+
+            document.getElementById('resultCount').textContent = list.length ?
+                `Showing ${start + 1}–${start + items.length} of ${list.length} courses` :
+                `Showing 0 of ${courses.length} courses`;
+
+            grid.innerHTML = items.length ?
+                items.map(c => `
+                    <a class="course-card" href="${c.src}">
+                        <div class="photo-wrap">
+                            <img src="../Media/${c.image}" alt="${c.category} course at SHint" loading="lazy">
+                            <span class="discount">10% OFF</span>
+                        </div>
+                        <div class="course-info">
+                            <div class="eyebrow">${c.weeks} weeks · ${c.mode}</div>
+                            <h3>${c.title}</h3>
+                            <p class="instructor">${c.instructor} · Demo content</p>
+                            <div class="price">${naira(c.price)}<span class="old-price">${naira(c.old)}</span></div>
+                        </div>
+                    </a>`).join('') :
+                '<div class="empty">No courses match those filters. Try changing your search or filters.</div>';
+
+            renderPagination(totalPages);
+        }
+
+        // Any filter change goes back to page 1
+        function resetAndRender() {
             page = 1;
-            render()
+            render();
+        }
+
+        document.getElementById('applyFilters').addEventListener('click', resetAndRender);
+        search.addEventListener('input', resetAndRender);
+        sort.addEventListener('change', resetAndRender);
+        instructor.addEventListener('change', resetAndRender);
+        document.querySelectorAll('.filter-group input[type=checkbox]').forEach(x => x.addEventListener('change', resetAndRender));
+        price.addEventListener('input', () => {
+            document.getElementById('priceValue').textContent = naira(Number(price.value));
         });
-        search.addEventListener('input', render);
-        sort.addEventListener('change', render);
-        instructor.addEventListener('change', render);
-        price.addEventListener('input', () => document.getElementById('priceValue').textContent = naira(Number(price.value)));
-        document.querySelectorAll('.filter-group input[type=checkbox]').forEach(x => x.addEventListener('change', render));
+
         document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
             selectedMode = selectedMode === b.dataset.mode ? '' : b.dataset.mode;
             document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('selected', x.dataset.mode === selectedMode));
-            render()
+            resetAndRender();
         }));
-        document.querySelectorAll('.page').forEach(b => b.addEventListener('click', () => {
-            document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
-            b.classList.add('active');
-            page = Number(b.dataset.page);
+
+        // Page buttons (one listener handles 1, 2, 3 … and ‹ ›)
+        pagination.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-go]');
+            if (!btn || btn.disabled) return;
+            page = Number(btn.dataset.go);
+            render();
             document.getElementById('courses').scrollIntoView({
                 behavior: 'smooth'
-            })
-        }));
-        document.getElementById('prevPage').addEventListener('click', () => document.querySelector(`.page[data-page="${Math.max(1,page-1)}"]`).click());
-        document.getElementById('nextPage').addEventListener('click', () => document.querySelector(`.page[data-page="${Math.min(3,page+1)}"]`).click());
+            });
+        });
+
         const menu = document.getElementById('menuToggle');
         menu.addEventListener('click', () => {
             const open = document.getElementById('navlinks').classList.toggle('open');
             menu.setAttribute('aria-expanded', String(open));
-            menu.textContent = open ? '×' : '☰'
+            menu.textContent = open ? '×' : '☰';
         });
+
         render();
 
-
-
-        //
+        // Countdown to New Year
         document.addEventListener('DOMContentLoaded', () => {
             (() => {
                 const countdown = document.getElementById('countdown');
